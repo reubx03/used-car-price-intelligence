@@ -2,21 +2,30 @@
 
 **An interactive machine learning application for estimating used-car selling prices.**
 
-AutoPulse uses supervised machine learning to predict used-car prices based on vehicle specifications, usage, and ownership details. It combines exploratory data analysis, regression modelling, and interactive data visualization in a Streamlit application.
+AutoPulse uses supervised machine learning to predict used-car prices based on vehicle specifications, usage, and ownership details. It combines exploratory data analysis, regression modelling, and interactive data visualization in a Streamlit application, deployed on AWS EC2.
 
 ## Overview
 
 The objective of this project is to develop a data-driven system that estimates the selling price of a used vehicle using its key characteristics.
 
-The project follows a complete machine learning workflow, from data exploration and preprocessing to model development, evaluation, and application development.
+The project follows a complete machine learning workflow, from data exploration and preprocessing to model development, evaluation, application development, and cloud deployment.
+
+## Application Preview
+
+### Price Prediction
+![Price Prediction](assets/price-prediction.png)
+
+### Market Insights
+![Market Insights](assets/market-insights.png)
+![Price trends by fuel type and manufacturing year](assets/market-trends.png)
 
 ## Key Features
 
 - **Price Prediction:** Estimate used-car selling prices using a trained Random Forest model.
-- **Market Insights:** Explore vehicle price distributions and market patterns.
-- **Interactive Visualizations:** Analyze trends using Plotly charts.
+- **Market Insights:** Explore price distributions, fuel-type comparisons and year-wise price trends.
+- **Interactive Visualizations:** Analyze patterns using Plotly charts.
 - **Model Comparison:** Evaluate and compare multiple regression algorithms.
-- **Interactive Application:** Access predictions and insights through Streamlit.
+- **Cloud Deployment:** Deployed on AWS EC2 and accessed through a web browser.
 
 ## Dataset
 
@@ -65,6 +74,7 @@ Random Forest achieved the best overall results among the three evaluated models
 | Machine Learning | Scikit-learn |
 | Application | Streamlit |
 | Model Persistence | Joblib |
+| Deployment | AWS EC2 |
 | Development | Jupyter Notebook, VS Code |
 | Version Control | Git, GitHub |
 
@@ -91,6 +101,12 @@ python -m venv .venv
 .venv\Scripts\activate
 ```
 
+**macOS / Linux:**
+
+```bash
+source .venv/bin/activate
+```
+
 ### 4. Install dependencies
 
 ```bash
@@ -111,6 +127,7 @@ Open the local URL displayed in your terminal to access AutoPulse.
 used-car-price-intelligence/
 │
 ├── app/                 # Streamlit application
+├── assets/              # Application screenshots
 ├── data/
 │   ├── raw/             # Original dataset
 │   └── processed/       # Cleaned dataset
@@ -125,26 +142,7 @@ used-car-price-intelligence/
 └── README.md
 ```
 
-## Future Improvements
-
-- Cross-validation and hyperparameter optimization.
-- Further model performance improvements.
-- Application refinement and deployment.
-
-## Author
-
-**Reuben Mathew Tharakan**
-
-B.Tech — Artificial Intelligence & Data Science
-
-[GitHub Profile](https://github.com/reubx03) · [Project Repository](https://github.com/reubx03/used-car-price-intelligence)
-
----
-
-*Developed as a machine learning regression project using Python and Streamlit.*
-
-
-## Reproducible training pipeline
+## Reproducible Training Pipeline
 
 The reusable implementation is in `src/`:
 
@@ -153,7 +151,7 @@ The reusable implementation is in `src/`:
 - `train.py`: train Linear Regression, Decision Tree, and Random Forest pipelines; evaluate them; save model files and a metrics CSV.
 - `evaluate.py`: calculate MAE, RMSE, and R².
 
-### Dataset setup
+### Dataset Setup
 
 Download the original **CAR DETAILS FROM CAR DEKHO.csv** file and place it at:
 
@@ -178,7 +176,7 @@ python -m src.train
 
 The training script saves the three model pipelines, `models/best_model.pkl`, and `reports/metrics/model_comparison.csv`.
 
-### Run checks
+### Run Checks
 
 Install development dependencies with:
 
@@ -192,6 +190,27 @@ Run tests:
 python -m pytest
 ```
 
-### Deployment
+## Deployment
 
-See [DEPLOYMENT_AWS.md](DEPLOYMENT_AWS.md) for the EC2 deployment outline. The current Streamlit app uses the saved model and cleaned CSV; both must be present on the server.
+AutoPulse was deployed on an AWS EC2 instance and accessed through a web browser on port 8501. See [DEPLOYMENT_AWS.md](DEPLOYMENT_AWS.md) for the deployment steps. The Streamlit app uses the saved model and the cleaned CSV, so both must be present on the server.
+
+> The live instance is not kept running continuously. The screenshots above show the deployed application.
+
+## Future Improvements
+
+- Cross-validation and hyperparameter tuning.
+- Feature engineering (for example, vehicle age derived from manufacturing year).
+- Handling the skewed price distribution (for example, with a log transformation of the target).
+- Adding more informative features to improve prediction accuracy on higher-priced vehicles.
+
+## Author
+
+**Reuben Mathew Tharakan**
+
+B.Tech — Artificial Intelligence & Data Science
+
+[GitHub Profile](https://github.com/reubx03) · [Project Repository](https://github.com/reubx03/used-car-price-intelligence)
+
+---
+
+*Developed as a machine learning regression project using Python, Streamlit and AWS EC2.*
